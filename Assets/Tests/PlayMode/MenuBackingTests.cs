@@ -1,6 +1,9 @@
+using QuestBilliards.ReglasJuego;
+using QuestBilliards.Fisica;
+using QuestBilliards.Controles;
 using System.Collections;
 using NUnit.Framework;
-using QuestBilliards.UI;
+using QuestBilliards.Controles.Interfaz;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
@@ -13,6 +16,7 @@ namespace QuestBilliards.Tests.PlayMode
         private GameObject head;
         private GameObject eventSystem;
 
+        // Elimina los objetos que creó la prueba del marco.
         [UnityTearDown]
         public IEnumerator TearDown()
         {
@@ -21,6 +25,7 @@ namespace QuestBilliards.Tests.PlayMode
             yield return null;
         }
 
+        // Comprueba que el marco del menú esté bien colocado y funcione como decoración sin colisiones ni sombras.
         [UnityTest]
         public IEnumerator CreateMenuCanvas_WithBacking_UsesCanvasSpaceWithoutPhysicsOrShadows()
         {

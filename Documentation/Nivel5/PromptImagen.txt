@@ -1,0 +1,13 @@
+Crear una imagen de documentación, infografía técnica cuidada en español para un juego de billar VR. Usar la imagen adjunta como referencia exacta del modelo real de Unity: conservar el tablero rectangular de paño verde completamente plano, base y cuatro patas de madera oscura, marco dorado, un único hueco central con aro y bandera roja, un bloque cuadrado gris con tapa dorada, dos barreras rectangulares grises en zigzag y dos postes cilíndricos dorados al fondo. Mantener posiciones, cantidades y proporciones del modelo; no inventar rampas, más huecos ni bolas de colores. Mostrar solo la blanca y la negra número 8. Mantener el estilo de mallas sencillas del prototipo, con iluminación de estudio más pulida. La referencia muestra el hueco abierto para explicar su ubicación: aclarar que se abre después de tres impactos. Composición horizontal de lámina profesional, tablero grande a la izquierda en vista isométrica y tarjetas explicativas legibles a la derecha, fondo oscuro azul verdoso, tipografía clara color crema con acentos oro, líneas de llamada discretas. Texto exacto:
+"NIVEL 5 · MINIGOLF"
+"Blanca + negra pesada"
+"OBJETIVO CENTRAL"
+"Se abre tras 3 impactos de la blanca."
+"OBSTÁCULOS FIJOS"
+"Bloque, barreras y postes con colisión."
+"NEGRA MÁS PESADA"
+"3× la masa de la blanca."
+"VICTORIA"
+"Emboca la negra con el hueco abierto."
+Pie pequeño: "Ilustración explicativa basada en el modelo de Unity".
+No logos, marcas de agua ni afirmaciones de pruebas en visor. Conservar fielmente la geometría y el número de objetos.

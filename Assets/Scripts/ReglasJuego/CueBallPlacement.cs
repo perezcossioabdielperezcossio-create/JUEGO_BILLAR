@@ -1,11 +1,11 @@
+using QuestBilliards.Controles;
+using QuestBilliards.Fisica;
 using UnityEngine;
-using QuestBilliards.BallPhysics;
-using QuestBilliards.Inputs;
 #if UNITY_EDITOR
 using UnityEngine.InputSystem;
 #endif
 
-namespace QuestBilliards.GameRules
+namespace QuestBilliards.ReglasJuego
 {
     [DefaultExecutionOrder(-150)]
     public sealed class CueBallPlacement : MonoBehaviour
@@ -23,10 +23,11 @@ namespace QuestBilliards.GameRules
         private bool previousTrigger;
         private BilliardBallBody[] balls;
         private PocketTrigger[] pockets;
+        // Prepara el rayo, el indicador de posición y el texto para reponer la blanca.
         private void Start()
         {
             balls = FindObjectsByType<BilliardBallBody>(FindObjectsSortMode.None);
-            pockets = FindObjectsByType<PocketTrigger>(FindObjectsSortMode.None);
+            RefreshPockets();
             ring = Line("CueBallPlacementRing", 0.004f); ring.loop = true; ring.positionCount = 40;
             rayLine = Line("CueBallPlacementRay", 0.002f); rayLine.positionCount = 2;
             if (head != null)
@@ -37,12 +38,14 @@ namespace QuestBilliards.GameRules
                 label.fontSize = 40; label.characterSize = 0.007f; label.color = Color.yellow;
             }
         }
+        public void RefreshPockets() { pockets = FindObjectsByType<PocketTrigger>(FindObjectsSortMode.None); }
         private LineRenderer Line(string name, float width)
         {
             var go = new GameObject(name); go.transform.SetParent(transform, false);
             var line = go.AddComponent<LineRenderer>(); line.sharedMaterial = previewMaterial;
             line.useWorldSpace = true; line.startWidth = line.endWidth = width; line.enabled = false; return line;
         }
+        // Comprueba que el punto esté sobre el paño, separado de las demás bolas y lejos de las troneras.
         public bool IsPositionLegal(Vector3 position)
         {
             if (tableSurface == null) return false;
@@ -54,6 +57,7 @@ namespace QuestBilliards.GameRules
                 if (Vector3.ProjectOnPlane(position - pocket.transform.position, Vector3.up).magnitude < pocket.openingRadius + radius + 0.005f) return false;
             return tableSurface.Raycast(new Ray(position + Vector3.up * 0.2f, Vector3.down), out _, 0.3f);
         }
+        // Repone la blanca en un lugar válido y actualiza el apuntado.
         public bool ConfirmPlacement(Vector3 position)
         {
             if (whiteBall == null || !whiteBall.NeedsPlacement || !IsPositionLegal(position)) return false;
@@ -62,6 +66,7 @@ namespace QuestBilliards.GameRules
             if (mode != null) mode.RefreshAimFromCurrentLook();
             return true;
         }
+        // Proyecta un rayo hacia el paño, muestra si el punto es válido y confirma al pulsar el gatillo.
         private void Update()
         {
             bool trigger = inputs != null && inputs.Right.Trigger;

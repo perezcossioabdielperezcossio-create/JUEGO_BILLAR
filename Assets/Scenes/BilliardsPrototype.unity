@@ -823,6 +823,8 @@ MonoBehaviour:
   pocketWallMesh: {fileID: 4300000, guid: bffe7911db35a924a856f823656802d5, type: 2}
   pocketWallMaterial: {fileID: 2100000, guid: aa63c3d2d599a1a4fb5b23acda969c18, type: 2}
   pocketContactMaterial: {fileID: 13400000, guid: f3e207d0999abe8498080ae5d1bff799, type: 2}
+  halfWidth: 0.516
+  halfLength: 1.144
 --- !u!65 &369393074
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1056,6 +1058,10 @@ MonoBehaviour:
   mass: 0.13
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &550749114
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1682,6 +1688,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &826428041
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1823,6 +1833,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &850199590
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1948,6 +1962,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &985979534
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2229,6 +2247,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1080689499
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2504,6 +2526,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1206020594
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2650,6 +2676,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1262945540
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3598,6 +3628,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1475865793
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3725,6 +3759,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1877254332}
+    - targetCorrespondingSourceObject: {fileID: 100004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1877254334}
+    - targetCorrespondingSourceObject: {fileID: 100004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1877254333}
+    - targetCorrespondingSourceObject: {fileID: 100004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1877254336}
+    - targetCorrespondingSourceObject: {fileID: 100004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1877254335}
     - targetCorrespondingSourceObject: {fileID: 100006, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 40483219}
@@ -3777,6 +3823,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1618559486
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3831,6 +3881,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1629470857
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4120,6 +4174,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1752363239
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4240,6 +4298,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1763957130
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4360,6 +4422,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1775360064
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4455,7 +4521,7 @@ MonoBehaviour:
   movementSpeed: 1.2
   seatedMode: 1
   seatedEyeHeight: 1.6
-  joystickLookSpeed: 65
+  joystickLookSpeed: 40
   trackingSpace: {fileID: 1477316876}
   aimingEyeHeight: 0.96
   viewTransitionSpeed: 1.5
@@ -4510,8 +4576,83 @@ MonoBehaviour:
   inputs: {fileID: 1005099391}
   head: {fileID: 40483218}
   table: {fileID: 360577661}
+  niveles: {fileID: 1877254336}
   panelMaterial: {fileID: 2100000, guid: 5fab462657a64eb41ab07c5a88391328, type: 2}
   theme: {fileID: 0}
+--- !u!114 &1877254333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877254319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e60ebb23e1a7bd40bbdf2cb57bb76de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  reglas: {fileID: 1877254334}
+  inputs: {fileID: 1005099391}
+  head: {fileID: 40483218}
+--- !u!114 &1877254334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877254319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd42cd13a1ae73347902e32f75016b16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerMode: {fileID: 1877254325}
+  niveles: {fileID: 1877254336}
+--- !u!114 &1877254335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877254319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83e6f8bbe6004a84f8d749963a0c4780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  niveles: {fileID: 1877254336}
+  head: {fileID: 40483218}
+--- !u!114 &1877254336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877254319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 959878ecb3622934e9575186d53b3987, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mesaInicial: {fileID: 360577661}
+  mesasTriangulares:
+  - {fileID: 8325849766048622093, guid: 01d2b86a8afb9fe46ab17947606db77a, type: 3}
+  - {fileID: 2422802049979027707, guid: 8d12e81c8965163488bed90eb73ff06f, type: 3}
+  - {fileID: 7356540276116364091, guid: 681a1a0c39ea51b45b083b1533f6f0d9, type: 3}
+  mesasCirculares:
+  - {fileID: 6051064046328048607, guid: 7e462e2b6c2e39d43bb070b396700449, type: 3}
+  - {fileID: 26347077382634375, guid: 38d8b40eb89af574c8f266cff98415a8, type: 3}
+  - {fileID: 9168969327507864554, guid: 4afdd7071f7c55842b894685acd0ff66, type: 3}
+  mesasEstrella:
+  - {fileID: 2536060834582743404, guid: afda20a82c47ba14a9149891c7c2d55d, type: 3}
+  - {fileID: 5542294432199937463, guid: 1dcd0868a64ec9b428de8283e43c0471, type: 3}
+  - {fileID: 3059955394982419344, guid: 8ac051344a761fa4c97bd0b35c9f2ba3, type: 3}
+  mesasMinigolf:
+  - {fileID: 2143542683403649299, guid: 99670d36171990b489a95247ab019d41, type: 3}
+  - {fileID: 7726137345100653912, guid: 63c2edcf39c4c04489623c94ee478db7, type: 3}
+  - {fileID: 5956308715490038220, guid: 7ee54c8b4a64d5f41a203fa1b91611ca, type: 3}
+  reglas: {fileID: 1877254334}
+  jugador: {fileID: 1877254325}
 --- !u!1001 &1904997931
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4605,6 +4746,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &1904997934
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5039,6 +5184,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &2128551268
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5159,6 +5308,10 @@ MonoBehaviour:
   mass: 0.09
   rollingDamping: 0.07
   spinDamping: 0.045
+  rollingResistance: 0.14
+  restSpeed: 0.008
+  restAngularSpeed: 0.3
+  restDelay: 0.3
 --- !u!54 &2136754966
 Rigidbody:
   m_ObjectHideFlags: 0

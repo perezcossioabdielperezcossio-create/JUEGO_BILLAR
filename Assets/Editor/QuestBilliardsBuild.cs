@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 public static class QuestBilliardsBuild
 {
+    // Configura Android y compila la escena principal en un APK para Quest.
     public static void BuildQuestApk()
     {
         var scene = "Assets/Scenes/BilliardsPrototype.unity";
@@ -35,6 +36,7 @@ public static class QuestBilliardsBuild
         Debug.Log("BILLIARDS_BUILD_RESULT: " + report.summary.result + " | " + report.summary.totalSize + " bytes | " + path);
         if (report.summary.result != BuildResult.Succeeded) throw new Exception("APK build failed: " + report.summary.result);
     }
+    // Antes de compilar, comprueba las referencias, el suelo bajo el jugador y la posición inicial de la blanca.
     private static void ValidateStartup(string scenePath)
     {
         if (EditorApplication.isPlaying) throw new Exception("Sal del modo Play antes de compilar.");
@@ -44,8 +46,8 @@ public static class QuestBilliardsBuild
             foreach (var part in root.GetComponentsInChildren<Transform>(true))
                 if (GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(part.gameObject) > 0)
                     throw new Exception("Hay scripts sin referencia: " + part.name);
-        var mode = UnityEngine.Object.FindFirstObjectByType<QuestBilliards.Inputs.BilliardsPlayerMode>();
-        var table = UnityEngine.Object.FindFirstObjectByType<QuestBilliards.GameRules.PocketDifficultyController>();
+        var mode = UnityEngine.Object.FindFirstObjectByType<QuestBilliards.Controles.BilliardsPlayerMode>();
+        var table = UnityEngine.Object.FindFirstObjectByType<QuestBilliards.Fisica.PocketDifficultyController>();
         var floorObject = GameObject.Find("RoomFloor");
         var floor = floorObject != null ? floorObject.GetComponent<Collider>() : null;
         if (mode == null || table == null || floor == null || !floor.enabled || floor.isTrigger)
@@ -57,7 +59,7 @@ public static class QuestBilliardsBuild
         Vector3 ball = mode.whiteBall.position;
         if (!table.surfaceCollider.Raycast(new Ray(ball + Vector3.up * 0.2f, Vector3.down), out var hit, 0.4f) || Mathf.Abs(ball.y - hit.point.y - 0.028575f) > 0.01f)
             throw new Exception("La blanca no inicia sobre el paño.");
-        foreach (var pocket in table.GetComponentsInChildren<QuestBilliards.GameRules.PocketTrigger>())
+        foreach (var pocket in table.GetComponentsInChildren<QuestBilliards.Fisica.PocketTrigger>())
             if (Vector3.ProjectOnPlane(ball - pocket.transform.position, Vector3.up).magnitude < pocket.openingRadius + 0.034f)
                 throw new Exception("La blanca inicia demasiado cerca de una tronera.");
         Debug.Log("Billar: inicio verificado; suelo solido y blanca sobre el paño.");

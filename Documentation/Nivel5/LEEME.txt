@@ -1,0 +1,25 @@
+NIVEL 5: BILLAR MINIGOLF
+
+Objetivo: usar la blanca para golpear la negra pesada y embocarla en el hueco central.
+La negra pesa tres veces lo que pesa la blanca (0.39 kg con la blanca de 0.13 kg).
+El hueco se mantiene cerrado con una tapa plana hasta registrar tres impactos
+separados de la blanca. Las paredes, los obstaculos y los roces lentos no cuentan.
+Tras el tercer impacto se retira la tapa. Embocar la negra completa la partida.
+
+Escenario: mesa plana de 1.40 x 2.24 metros de superficie a 0.78 metros de altura.
+Un hueco en el centro, un bloque cuadrado, dos barreras en zigzag, dos postes
+de rebote y una bandera. Los pasos laterales dejan espacio para rodear las barreras.
+No hay pendientes ni rampas. Se mantienen los controles sentados y el reposo estable.
+
+Modelos originales y prefabs: Assets/Models/Nivel5Minigolf
+Mallas, Materiales y Prefabs estan separados para facilitar modificaciones.
+Tres variantes: Easy, Normal y Hard; radio del hueco: 0.085, 0.075 y 0.065 metros.
+Modelador: Assets/Editor/Nivel5/ModelarMesaMinigolf.cs.
+Reglas: RetoMinigolf y ContadorImpactosNegra, en Assets/Scripts/ReglasJuego.
+
+Orden: 1 rectangular, 2 triangular, 3 circular, 4 estrella y 5 minigolf.
+El menu inicial permite elegir cualquiera de los cinco niveles y su dificultad.
+En Unity: 1-5 para la mesa, luego 1-3 para la dificultad.
+La imagen RenderNivel5.png es una captura del modelo real de Unity.
+La imagen ImagenNivel5.png es una ilustracion explicativa generada a partir de ese render;
+su prompt se conserva en PromptImagen.txt.

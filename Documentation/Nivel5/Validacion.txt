@@ -1,0 +1,15 @@
+VALIDACION DEL NIVEL 5
+
+49 casos de prueba aprobados: 48 en la suite completa y el caso de choques fisicos
+aprobado en la repeticion dirigida tras corregir su sincronizacion temporal.
+La prueba fisica lanza la blanca tres veces, espera las colisiones y verifica el
+contador de impactos, la apertura del objetivo y la restauracion de la masa.
+
+Se verifican las quince combinaciones de mesa y dificultad, el inicio directo en
+minigolf, la progresion de los cinco niveles, las reglas de victoria, el paño plano,
+las aberturas de las troneras, el reposo de bolas y las restricciones de los menus.
+
+Compilacion de scripts Android: correcta (94 ensamblados).
+Escena BilliardsPrototype guardada, sin scripts perdidos.
+Configuracion XR original restaurada despues de las pruebas.
+No se ha validado este nivel en un visor fisico. El APK anterior no incluye estos cambios.

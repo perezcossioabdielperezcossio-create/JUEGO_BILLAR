@@ -1,0 +1,28 @@
+MODELOS PROPIOS DE MESAS DE BILLAR
+
+Ubicacion: Assets/Models/MesasPersonalizadas
+
+Redonda/Prefabs: MesaRedonda_Easy, MesaRedonda_Normal y MesaRedonda_Hard.
+Estrella/Prefabs: MesaEstrella_Easy, MesaEstrella_Normal y MesaEstrella_Hard.
+Cada forma tiene su carpeta Mallas, con las mallas originales de pano y base.
+Materiales contiene los materiales visuales y de fisica compartidos.
+
+La redonda tiene cuatro troneras y tres obstaculos desmontables.
+La estrella tiene cinco puntas, cinco troneras y cinco patas.
+El pano es completamente horizontal, a 0.78 metros del suelo.
+Radios de tronera: Easy 0.085 m; Normal 0.075 m; Hard 0.065 m.
+
+Para editar: abrir el prefab con doble clic en Unity. Las piezas estan agrupadas
+en CuerpoYPano, BandasYMarco, Troneras, Patas y Obstaculos (solo redonda).
+Se puede arrastrar un prefab a cualquier escena para colocarlo.
+El componente MesaNivel contiene las referencias de superficie y troneras.
+
+Las mallas se modelan desde cero mediante Assets/Editor/ModelarMesasPersonalizadas.cs.
+No se han descargado modelos. Se utiliza la API de mallas y primitivas de Unity.
+El menu Billar > Modelar mesa redonda y estrella regenera las seis variantes.
+Regenerar sobrescribe estas variantes: duplicar el prefab antes de modificarlo
+si se quieren conservar cambios manuales junto a una version regenerada.
+
+Estos recursos son independientes de los prefabs anteriores de MesasNiveles.
+La estrella queda como modelo disponible; este paso no cambia el selector de
+mesas, las reglas ni el APK ya generado.

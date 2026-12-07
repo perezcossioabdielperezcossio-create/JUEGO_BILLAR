@@ -1,9 +1,9 @@
 using System.Collections;
 using NUnit.Framework;
-using QuestBilliards.CueInteraction;
-using QuestBilliards.GameRules;
-using QuestBilliards.Inputs;
-using QuestBilliards.UI;
+using QuestBilliards.Fisica;
+using QuestBilliards.ReglasJuego;
+using QuestBilliards.Controles;
+using QuestBilliards.Controles.Interfaz;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
@@ -25,6 +25,28 @@ namespace QuestBilliards.Tests.PlayMode
         private BilliardsPlayerMode playerMode;
         private MenuManager manager;
         private UITheme theme;
+
+        [UnityTest]
+        public IEnumerator InicioPermiteElegirMesaYVolverSinIniciarPartida()
+        {
+            yield return CreateMenu(selectDefaultTable: false);
+            Assert.That(menu.IsSelectingTable, Is.True);
+            var button = System.Array.Find(Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None), b => b.name == "Table_1");
+            Assert.That(button, Is.Not.Null);
+            button.onClick.Invoke();
+            yield return null;
+            Assert.That(menu.SelectedTableIndex, Is.EqualTo(1));
+            Assert.That(menu.IsSelectingTable, Is.False);
+            Assert.That(menu.IsChoosing, Is.True);
+            Assert.That(menu.IsOpen, Is.True);
+            Assert.That(playerMode.ControlsLocked, Is.True);
+            var volver = System.Array.Find(Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None), b => b.name == "BackToTables");
+            volver.onClick.Invoke();
+            yield return null;
+            Assert.That(menu.IsSelectingTable, Is.True);
+            Assert.That(menu.SelectedIndex, Is.EqualTo(1));
+            Assert.That(menu.IsChoosing, Is.True);
+        }
 
         [UnityTest]
         public IEnumerator BuildMenu_WithBacking_RemovesOpaquePanelsAndUsesCanvasContent()
@@ -59,6 +81,7 @@ namespace QuestBilliards.Tests.PlayMode
             ChooseAndAssert(BilliardsDifficulty.Hard, 0.065f, 2);
         }
 
+        // Pulsa una opción y verifica que el menú se cierre y la mesa aplique el radio esperado.
         private void ChooseAndAssert(BilliardsDifficulty level, float radius, int index)
         {
             var button = FindButton(index);
@@ -111,9 +134,9 @@ namespace QuestBilliards.Tests.PlayMode
         public IEnumerator OpenMenu_HidesCuePlacementInstructions()
         {
             yield return CreateMenu();
-            var ballRoot = new GameObject("WhiteBall", typeof(Rigidbody), typeof(QuestBilliards.BallPhysics.BilliardBallBody));
+            var ballRoot = new GameObject("WhiteBall", typeof(Rigidbody), typeof(QuestBilliards.Fisica.BilliardBallBody));
             ballRoot.transform.SetParent(menuRoot.transform, false);
-            var ball = ballRoot.GetComponent<QuestBilliards.BallPhysics.BilliardBallBody>();
+            var ball = ballRoot.GetComponent<QuestBilliards.Fisica.BilliardBallBody>();
             ball.isCueBall = true;
             ball.TryPocket();
             var placementRoot = new GameObject("CueBallPlacement", typeof(CueBallPlacement));
@@ -136,7 +159,8 @@ namespace QuestBilliards.Tests.PlayMode
             return System.Array.Find(buttons, button => button.name == "Difficulty_" + index);
         }
 
-        private IEnumerator CreateMenu(bool controlsLocked = false, bool cueStatusActive = true)
+        // Prepara los objetos y los estados que necesitan las pruebas del menú de dificultad.
+        private IEnumerator CreateMenu(bool controlsLocked = false, bool cueStatusActive = true, bool selectDefaultTable = true)
         {
             eventSystem = null;
             var previousEventSystem = Object.FindAnyObjectByType<EventSystem>();
@@ -165,10 +189,12 @@ namespace QuestBilliards.Tests.PlayMode
             menu.theme = theme;
             menuRoot.SetActive(true);
             yield return null;
+            if (selectDefaultTable) { menu.SelectTable(0); yield return null; }
             var currentEventSystem = Object.FindAnyObjectByType<EventSystem>();
             if (previousEventSystem == null && currentEventSystem != null) eventSystem = currentEventSystem.gameObject;
         }
 
+        // Limpia los objetos de prueba antes de que se ejecute el siguiente caso.
         [UnityTearDown]
         public IEnumerator TearDown()
         {

@@ -8,6 +8,7 @@ public sealed class QuestAndroidEntryPoint : IPostGenerateGradleAndroidProject
 {
     public int callbackOrder => int.MaxValue;
 
+    // Ajusta el manifiesto de Gradle para que el Quest abra la actividad estándar incluida en el APK.
     public void OnPostGenerateGradleAndroidProject(string path)
     {
         var manifest = Path.Combine(path, "src", "main", "AndroidManifest.xml");
